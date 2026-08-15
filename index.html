@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>365 Reasons — Elaf & Abdullah</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:#FFF1F0;
+  --bg-2:#FDE6EE;
+  --surface:#FFFFFF;
+  --surface-2:#FFE3EC;
+  --ink:#3A2145;
+  --ink-soft:#8A6C93;
+  --accent:#FF6F91;
+  --accent-2:#B49FCC;
+  --accent-3:#FFD166;
+  --bubble-grad: linear-gradient(135deg,#FF6F91,#FF9776);
+  --shadow: 0 10px 30px rgba(180,90,120,0.14);
+  --radius: 20px;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(circle at 15% 10%, var(--bg-2), transparent 45%),
+    radial-gradient(circle at 85% 90%, #F1E6FF, transparent 45%),
+    var(--bg);
+  min-height:100vh;
+  font-family:'Quicksand', sans-serif;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px 12px;
+  position:relative;
+  overflow-x:hidden;
+}
+
+h1,h2,h3,.display{font-family:'Fredoka', sans-serif;}
+
+/* ambient hearts */
+.ambient{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0;}
+.ambient span{
+  position:absolute; bottom:-40px; font-size:18px; opacity:0.35;
+  animation: floatUp linear infinite;
+  color:var(--accent-2);
+}
+@keyframes floatUp{
+  0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0;}
+  10%{opacity:0.4;}
+  100%{ transform:translateY(-110vh) translateX(20px) rotate(30deg); opacity:0;}
+}
+@media (prefers-reduced-motion: reduce){
+  .ambient{display:none;}
+}
+
+/* ---------- PHONE SHELL ---------- */
+.phone{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:430px;
+  height:min(860px, 92vh);
+  background:var(--surface);
+  border-radius:38px;
+  box-shadow: var(--shadow), 0 0 0 10px #2a1830;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+
+.status-bar{
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:12px; font-weight:600; color:var(--ink);
+  padding:10px 22px 4px;
+  font-family:'Quicksand',sans-serif;
+  flex-shrink:0;
+}
+.status-bar .icons{display:flex; gap:5px; align-items:center;}
+
+.chat-header{
+  display:flex; align-items:center; gap:12px;
+  padding:6px 18px 14px;
+  border-bottom:1px solid var(--surface-2);
+  flex-shrink:0;
+}
+.avatar{
+  width:42px; height:42px; border-radius:50%;
+  background:var(--bubble-grad);
+  display:flex; align-items:center; justify-content:center;
+  font-size:19px; color:#fff; flex-shrink:0;
+}
+.chat-header .who{display:flex; flex-direction:column; line-height:1.25;}
+.chat-header .name{font-family:'Fredoka'; font-weight:600; font-size:16px;}
+.chat-header .sub{font-size:11.5px; color:var(--ink-soft);}
+.dot-online{width:7px;height:7px;border-radius:50%;background:#3ecf6a;display:inline-block;margin-right:5px;}
+
+/* ---------- HERO (pre-open) ---------- */
+.hero{
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:34px 30px; gap:14px;
+  animation: fadeIn 0.8s ease;
+}
+@keyframes fadeIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+.hero .heart-icon{font-size:38px; animation:pulseHeart 1.6s ease-in-out infinite;}
+@keyframes pulseHeart{0%,100%{transform:scale(1);}50%{transform:scale(1.12);}}
+@media (prefers-reduced-motion: reduce){ .hero .heart-icon{animation:none;} }
+.hero h1{font-size:26px; margin:0; line-height:1.25;}
+.hero p{font-size:14.5px; color:var(--ink-soft); margin:0; max-width:280px;}
+.hero .typing-preview{
+  display:flex; gap:5px; align-items:center; justify-content:center;
+  background:var(--surface-2); padding:10px 16px; border-radius:16px; margin-top:6px;
+}
+.typing-dot{width:6px; height:6px; border-radius:50%; background:var(--accent); opacity:0.4; animation:blink 1.2s infinite;}
+.typing-dot:nth-child(2){animation-delay:0.2s;}
+.typing-dot:nth-child(3){animation-delay:0.4s;}
+@keyframes blink{0%,80%,100%{opacity:0.25;}40%{opacity:1;}}
+
+.open-btn{
+  margin-top:10px;
+  background:var(--bubble-grad);
+  color:#fff; border:none; border-radius:999px;
+  font-family:'Fredoka'; font-weight:600; font-size:15px;
+  padding:13px 26px; cursor:pointer;
+  box-shadow:0 8px 20px rgba(255,111,145,0.35);
+  transition:transform .15s ease;
+}
+.open-btn:hover{transform:translateY(-2px);}
+.open-btn:focus-visible{outline:3px solid var(--accent-2); outline-offset:3px;}
+
+/* ---------- CHAT BODY ---------- */
+.chat-body{
+  flex:1; overflow-y:auto; padding:16px 14px 10px;
+  display:flex; flex-direction:column; gap:8px;
+  scroll-behavior:smooth;
+}
+.chat-body[hidden]{display:none;}
+
+.date-divider{
+  align-self:center;
+  background:var(--surface-2); color:var(--ink-soft);
+  font-size:11px; font-weight:600; padding:4px 12px; border-radius:999px;
+  margin:10px 0 4px;
+}
+
+.system-msg{
+  align-self:center;
+  font-size:12px; color:var(--ink-soft);
+  background:#F5EFFA; border:1px dashed var(--accent-2);
+  padding:6px 14px; border-radius:14px; margin:6px 0;
+  text-align:center; max-width:85%;
+}
+
+.bubble-row{ display:flex; flex-direction:column; align-items:flex-end; }
+.bubble{
+  background:var(--bubble-grad);
+  color:#fff;
+  padding:10px 14px;
+  border-radius:18px 18px 4px 18px;
+  max-width:78%;
+  font-size:14px; line-height:1.45;
+  box-shadow:0 3px 10px rgba(255,111,145,0.25);
+  scroll-margin-top:80px;
+}
+.bubble .num{
+  display:block; font-size:10.5px; font-weight:700; letter-spacing:0.4px;
+  opacity:0.85; margin-bottom:2px; font-family:'Fredoka';
+}
+.bubble-time{font-size:10px; color:var(--ink-soft); margin-top:2px; margin-right:4px;}
+
+.bubble.final{
+  background:linear-gradient(135deg,#8A5CF6,#FF6F91);
+  max-width:88%;
+  font-family:'Fredoka';
+}
+
+.bubble.highlight{
+  animation: pop .6s ease;
+  box-shadow:0 0 0 4px var(--accent-3);
+}
+@keyframes pop{0%{transform:scale(1);}30%{transform:scale(1.05);}100%{transform:scale(1);}}
+
+/* ---------- INPUT / CONTROL BAR ---------- */
+.control-bar{
+  position:relative;
+  display:flex; gap:8px; align-items:center;
+  padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--surface-2);
+  background:var(--surface);
+  flex-shrink:0;
+}
+.control-bar[hidden]{display:none;}
+.jump-form{ display:flex; gap:6px; flex:1; }
+.jump-form input{
+  flex:1; min-width:0;
+  border:1.5px solid var(--surface-2); border-radius:999px;
+  padding:9px 14px; font-family:'Quicksand'; font-size:13px; color:var(--ink);
+  background:#FFF9FA;
+}
+.jump-form input:focus-visible{outline:2px solid var(--accent); outline-offset:1px;}
+.search-status{
+  position:absolute; bottom:56px; left:14px; right:14px;
+  font-size:11px; color:var(--ink-soft); text-align:center;
+  background:var(--surface); padding:2px 0;
+}
+.jump-form button, .shuffle-btn{
+  border:none; border-radius:999px; cursor:pointer;
+  font-family:'Fredoka'; font-weight:600; font-size:12.5px;
+  padding:9px 14px; color:#fff; background:var(--accent-2);
+  flex-shrink:0;
+}
+.shuffle-btn{background:var(--bubble-grad);}
+.jump-form button:focus-visible, .shuffle-btn:focus-visible{outline:2px solid var(--ink); outline-offset:2px;}
+
+/* scrollbar */
+.chat-body::-webkit-scrollbar{width:5px;}
+.chat-body::-webkit-scrollbar-thumb{background:var(--surface-2); border-radius:10px;}
+
+@media (max-width:400px){
+  .phone{border-radius:28px; box-shadow:var(--shadow), 0 0 0 6px #2a1830;}
+  .hero h1{font-size:22px;}
+}
+</style>
+</head>
+<body>
+
+<div class="ambient" id="ambient" aria-hidden="true"></div>
+
+<div class="phone">
+  <div class="status-bar">
+    <span>9:41</span>
+    <div class="icons">
+      <span>📶</span><span>🔋</span>
+    </div>
+  </div>
+
+  <div class="chat-header">
+    <div class="avatar">💌</div>
+    <div class="who">
+      <span class="name">Abdullah</span>
+      <span class="sub"><span class="dot-online"></span>365 reasons • always online for you</span>
+    </div>
+  </div>
+
+  <div class="hero" id="hero">
+    <div class="heart-icon">💗</div>
+    <h1>Happy 1st Anniversary,<br>Elaf.</h1>
+    <p>One year of Rave watch parties, 3am Roblox rounds, and texts that never really stopped. I wrote you 365 reasons — one for every day.</p>
+    <div class="typing-preview" aria-hidden="true">
+      <span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>
+    </div>
+    <button class="open-btn" id="openBtn">Open our chat →</button>
+  </div>
+
+  <div class="chat-body" id="chatBody" hidden></div>
+
+  <div class="control-bar" id="controlBar" hidden>
+    <form class="jump-form" id="jumpForm">
+      <input type="text" inputmode="search" placeholder="Search a word, or a reason #" id="jumpInput" aria-label="Search reasons or jump to a reason number">
+      <button type="submit">Go</button>
+    </form>
+    <div class="search-status" id="searchStatus" aria-live="polite"></div>
+    <button class="shuffle-btn" id="shuffleBtn" type="button">💌 Surprise me</button>
+  </div>
+</div>
+
+<script>
+/* ---------------- seeded RNG for stable output ---------------- */
+function mulberry32(seed){
+  return function(){
+    seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const rng = mulberry32(19082025);
+
+/* ---------------- curated, personal reasons ---------------- */
+const curated = [
+"the way you turn into the biggest baby the second I tease you, and somehow I love you more for it.",
+"how you treat me like I'm yours to take care of, even from a whole country away.",
+"you supported me on a day I didn't even ask you to — you just noticed.",
+"you say thank you for the tiniest things, like I handed you the world instead of a good morning text.",
+"our plan for meeting irl is still 'we'll probably just call each other from the next room' — and I'm only half joking.",
+"you get excited like a five-year-old over the smallest good news, and I live for that reaction.",
+"your face does this thing when you're happy that I have never once managed to describe properly.",
+"you ask me if you look pretty, when you are, without competition, the prettiest thing I have ever seen.",
+"you send me forty photos from one outfit and I genuinely cannot pick a favorite, every single time.",
+"you narrate your Roblox rounds like they're a movie and I am obsessed with the commentary.",
+"you curate your reels like you're running a museum exhibit of your own life.",
+"you get ready for two hours and still somehow end up ten minutes late, and own it completely.",
+"a bad hair day sends you spiraling and I have to remind you that you're stunning, and I never mind.",
+"you say 'wait wait wait' before telling me something, like the story can't start until I'm fully paying attention.",
+"you show me you love me in ways I didn't even know I needed until you did them.",
+"you appreciate the smallest thing I do for you like it was a grand gesture.",
+"a Rave watch party with you beats any movie theatre I've ever sat in alone.",
+"you fall asleep mid-sentence on call and I just sit there listening to you breathe.",
+"you remember things I mentioned once, weeks ago, and bring them up like they mattered — because they did, to you.",
+"you turn 'I'm bored' into a whole Roblox adventure within five minutes.",
+"you get shy right after saying something incredibly sweet, like you didn't mean for it to slip out.",
+"you're the softest, most dramatic baby right after being the person who holds everything together for me.",
+"you send a voice note instead of typing when you're too excited for words to keep up.",
+"you check if I've eaten before you tell me about your whole day.",
+"you laugh at your own jokes before you even finish telling them.",
+"you make a whole event out of an ordinary Tuesday, just by being in it.",
+"you doubt you're pretty in the same breath you make my whole day better just by smiling on call.",
+"you play Roblox with the focus of someone defusing a bomb and the reactions of someone losing a game show.",
+"you say my name differently when you're sleepy, and it's my favorite sound.",
+"you get proud of me over things I didn't think anyone noticed.",
+"you turn a bad day into a good one just by picking up the phone.",
+"you're patient with me even on the days I don't deserve it.",
+"you make getting ready a whole production and somehow I never get tired of watching it happen through a screen.",
+"you love as loudly and as fully as you get excited — with your whole self.",
+"you still ask 'do you love me?' even after a year, and I still get to say yes.",
+"you make an LDR feel less like distance and more like we just live in two rooms of the same house.",
+"you cried happy tears once and pretended you didn't, and I noticed and loved you more for it.",
+"you're the first person I want to tell anything to, good or bad.",
+"you make me want to be someone worth all this effort you put into loving me.",
+"one year in and you still give me butterflies over a good morning text.",
+"you, exactly as you are — baby, queen, Roblox menace, and the best thing that's happened to me."
+];
+
+/* ---------------- filler generator: structures x traits ---------------- */
+const structures = [
+ (x)=>`I love ${x}.`,
+ (x)=>`Reason: ${x}.`,
+ (x)=>`Here's one — ${x}.`,
+ (x)=>`Simple one today: ${x}.`,
+ (x)=>`Elaf, I love ${x}.`,
+ (x)=>`Because ${x}.`,
+ (x)=>`Small thing I noticed: ${x}.`,
+ (x)=>`Adding this to the list — ${x}.`,
+ (x)=>`Today's reason is ${x}.`,
+ (x)=>`I keep coming back to ${x}.`,
+ (x)=>`Not gonna lie, ${x}.`,
+ (x)=>`One more for the pile: ${x}.`,
+ (x)=>`Okay but ${x}.`,
+ (x)=>`Something I'll never get tired of — ${x}.`
+];
+
+const traits = [
+"the way you get loud when you're excited and don't even notice you're doing it",
+"how you make every voice call feel like the best part of my day",
+"the way you send me screenshots of things that made you laugh, mid-scroll",
+"how you get competitive over the smallest Roblox win",
+"the way you say 'one more round' and mean at least four more",
+"how you fully commit to a bit until it stops being funny to everyone but you",
+"the way you check your reflection one last time even after I've already said you look great",
+"how you send me your outfit pics before you leave the house, every time",
+"the way you go quiet when a movie gets good, like the room needs to respect it",
+"how you remember exact details from conversations I've already forgotten",
+"the way you get shy when I compliment you, even a year in",
+"how you say 'guess what' before every single story, no matter how small",
+"the way your voice changes the second you're actually tired but won't admit it",
+"how you turn any inside joke into a running bit that lasts weeks",
+"the way you get personally offended when a character in a show does something dumb",
+"how you cheer for yourself out loud when you win at anything",
+"the way you always ask if I've slept enough before you ask anything else",
+"how your 'good morning' texts somehow fix whatever mood I woke up in",
+"the way you plan our watch parties like they're actual events",
+"how you take a hundred pictures just to find the one that captures the moment right",
+"the way you get nervous before showing me something you made or picked out",
+"how you defend me in an argument I wasn't even part of",
+"the way you say sorry first, even when it wasn't fully your fault",
+"how you make a whole day better with one well-timed meme",
+"the way you get invested in strangers' storylines on your For You page",
+"how you still get nervous-excited before a call, like it's the first one",
+"the way you hype me up before anything that scares me",
+"how you notice when I go quiet and ask what's wrong before I say a word",
+"the way you say 'I miss you' like it's brand new information every time",
+"how you keep every voice memo I've ever sent you, just in case",
+"the way you get competitive in games you've never played before, on principle",
+"how your excitement is contagious even through a phone screen",
+"the way you plan what you'll wear for a call like it's an occasion",
+"how you make time for me even on your most exhausted days",
+"the way you say my name like it means something, every single time",
+"how you get personally invested in a Roblox build like it's a whole home",
+"the way you send 'wyd' at 2am knowing exactly what I'm doing",
+"how you never let a joke die before it's been milked completely dry",
+"the way you get soft the second either of us says something real",
+"how your laugh changes when it's a real one versus a polite one, and I know the difference now"
+];
+
+/* build a long unique pool of trait+structure combos */
+function buildFillerPool(){
+  const pairs = [];
+  for(let s=0; s<structures.length; s++){
+    for(let t=0; t<traits.length; t++){
+      pairs.push([s,t]);
+    }
+  }
+  // shuffle deterministically
+  for(let i=pairs.length-1;i>0;i--){
+    const j = Math.floor(rng()* (i+1));
+    [pairs[i],pairs[j]] = [pairs[j],pairs[i]];
+  }
+  return pairs.map(([s,t]) => structures[s](traits[t]));
+}
+const fillerPool = buildFillerPool();
+
+/* system / flavor messages, interspersed, not counted among the 365 */
+const systemFlavor = [
+"📞 missed call from Abdullah — you called back in nine seconds",
+"🎬 Rave watch party started",
+"🎮 Elaf joined the Roblox server",
+"🌙 3am voice call, neither of us wanted to hang up first",
+"📸 47 new photos from tonight's outfit",
+"🍿 movie night streak: unbroken",
+"💬 'wait wait wait, let me tell you something' incoming",
+"🎧 same playlist, different countries",
+"😤 Elaf rage-quit and rejoined in the same minute",
+"🫶 a whole conversation that started with 'guess what happened today'",
+"📅 another month down, still not tired of you",
+"🕯️ a call that was supposed to be five minutes",
+"🎮 new Roblox high score, immediately screenshotted",
+"💌 good morning text, right on time",
+"🌆 a Tuesday that somehow felt like an event",
+"📱 typing... typing... typing... 'nvm I'll just call you'"
+];
+
+/* ---------------- assemble the 365 messages ---------------- */
+const TOTAL = 365;
+const curatedQueue = curated.slice();
+const curatedSpacing = Math.floor(TOTAL / curatedQueue.length);
+const messages = [];
+let fillerIdx = 0;
+
+for(let i=1;i<=TOTAL;i++){
+  let text;
+  if(curatedQueue.length && (i-1) % curatedSpacing === 0){
+    text = curatedQueue.shift();
+  } else {
+    text = fillerPool[fillerIdx % fillerPool.length];
+    fillerIdx++;
+  }
+  messages.push({num:i, text});
+}
+
+/* date labels: day 1 = anniversary date, spread across a year, grouped monthly */
+function ordinal(n){
+  const s=["th","st","nd","rd"], v=n%100;
+  return n + (s[(v-20)%10] || s[v] || s[0]);
+}
+const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+function dayLabel(dayIndex){ // dayIndex 0-based from day 1 of togetherness
+  const start = new Date(2025, 7, 16); // relationship start ~ anniversary reference
+  const d = new Date(start);
+  d.setDate(d.getDate() + dayIndex);
+  return {month: monthNames[d.getMonth()], year: d.getFullYear(), label: `${monthNames[d.getMonth()]} ${d.getDate()}`};
+}
+
+/* ---------------- render ---------------- */
+const chatBody = document.getElementById('chatBody');
+const controlBar = document.getElementById('controlBar');
+const hero = document.getElementById('hero');
+const openBtn = document.getElementById('openBtn');
+
+function renderAll(){
+  let lastMonthKey = "";
+  let sysCounter = 0;
+  const frag = document.createDocumentFragment();
+
+  messages.forEach((m, idx) => {
+    const dl = dayLabel(idx);
+    const monthKey = dl.month + dl.year;
+    if(monthKey !== lastMonthKey){
+      const divider = document.createElement('div');
+      divider.className = 'date-divider';
+      divider.textContent = dl.month + ' ' + dl.year;
+      frag.appendChild(divider);
+      lastMonthKey = monthKey;
+    }
+
+    const row = document.createElement('div');
+    row.className = 'bubble-row';
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.id = 'reason-' + m.num;
+    bubble.innerHTML = `<span class="num">#${m.num} · ${dl.label}</span>${escapeHtml(m.text)}`;
+    row.appendChild(bubble);
+    frag.appendChild(row);
+
+    // sprinkle system flavor messages roughly every ~23 reasons
+    if((idx+1) % 23 === 0 && sysCounter < systemFlavor.length){
+      const sys = document.createElement('div');
+      sys.className = 'system-msg';
+      sys.textContent = systemFlavor[sysCounter];
+      sysCounter++;
+      frag.appendChild(sys);
+    }
+  });
+
+  // final message
+  const finalRow = document.createElement('div');
+  finalRow.className = 'bubble-row';
+  const finalBubble = document.createElement('div');
+  finalBubble.className = 'bubble final';
+  finalBubble.id = 'reason-final';
+  finalBubble.innerHTML = `<span class="num">Day 366 and onward</span>Happy first anniversary, Elaf. That's 365 reasons, and I ran out of days before I ran out of reasons. Here's to every future call, every Rave party, every Roblox loss you'll blame on lag, and yes — to still texting each other from the next room even after we finally meet irl. I love you. Every version of you, every day of this year. — Abdullah 💗`;
+  finalRow.appendChild(finalBubble);
+  frag.appendChild(finalRow);
+
+  chatBody.appendChild(frag);
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+/* ---------------- open sequence ---------------- */
+openBtn.addEventListener('click', () => {
+  renderAll();
+  hero.remove();
+  chatBody.hidden = false;
+  controlBar.hidden = false;
+  chatBody.scrollTop = 0;
+});
+
+/* ---------------- jump / shuffle ---------------- */
+const searchStatus = document.getElementById('searchStatus');
+let lastSearchQuery = "";
+let lastSearchIndex = -1;
+
+document.getElementById('jumpForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const raw = document.getElementById('jumpInput').value.trim();
+  searchStatus.textContent = "";
+  if(!raw) return;
+
+  // pure number -> jump straight to that reason
+  if(/^\d+$/.test(raw)){
+    const val = parseInt(raw, 10);
+    if(val >= 1 && val <= 365){
+      goToReason(val);
+      return;
+    }
+    searchStatus.textContent = "There are only 365 reasons — try 1 to 365.";
+    return;
+  }
+
+  // otherwise, text search across all reasons (and the final message)
+  const bubbles = Array.from(document.querySelectorAll('.bubble'));
+  const query = raw.toLowerCase();
+
+  // cycle through matches on repeated identical searches
+  const startAt = (query === lastSearchQuery) ? lastSearchIndex + 1 : 0;
+  let matchEl = null, matchPos = -1;
+  for(let i = 0; i < bubbles.length; i++){
+    const idx = (startAt + i) % bubbles.length;
+    if(bubbles[idx].textContent.toLowerCase().includes(query)){
+      matchEl = bubbles[idx];
+      matchPos = idx;
+      break;
+    }
+  }
+
+  if(matchEl){
+    lastSearchQuery = query;
+    lastSearchIndex = matchPos;
+    matchEl.scrollIntoView({behavior:'smooth', block:'center'});
+    matchEl.classList.remove('highlight');
+    void matchEl.offsetWidth;
+    matchEl.classList.add('highlight');
+    searchStatus.textContent = "";
+  } else {
+    lastSearchQuery = "";
+    lastSearchIndex = -1;
+    searchStatus.textContent = `No reason matches "${raw}".`;
+  }
+});
+
+document.getElementById('shuffleBtn').addEventListener('click', () => {
+  const val = Math.floor(rng2() * 365) + 1;
+  goToReason(val);
+});
+const rng2 = mulberry32(Date.now() % 100000); // live randomness for the shuffle button only
+
+function goToReason(num){
+  const el = document.getElementById('reason-' + num);
+  if(!el) return;
+  el.scrollIntoView({behavior:'smooth', block:'center'});
+  el.classList.remove('highlight');
+  void el.offsetWidth;
+  el.classList.add('highlight');
+}
+
+/* ---------------- ambient hearts ---------------- */
+const ambient = document.getElementById('ambient');
+const symbols = ['💗','💕','✨','💌'];
+for(let i=0;i<14;i++){
+  const s = document.createElement('span');
+  s.textContent = symbols[i % symbols.length];
+  s.style.left = Math.random()*100 + 'vw';
+  s.style.animationDuration = (14 + Math.random()*10) + 's';
+  s.style.animationDelay = (Math.random()*14) + 's';
+  s.style.fontSize = (14 + Math.random()*10) + 'px';
+  ambient.appendChild(s);
+}
+</script>
+</body>
+</html>
